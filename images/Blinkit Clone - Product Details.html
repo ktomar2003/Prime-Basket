@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<!-- saved from url=(0066)http://localhost:3000/product-details.html?category=paan&product=0 -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blinkit Clone - Product Details</title>
+  <link rel="stylesheet" href="./Blinkit Clone - Product Details_files/styles.css">
+  <style>
+    body {
+      background: #fafafd;
+    }
+    .product-details-main {
+      display: flex;
+      max-width: 1200px;
+      margin: 40px auto 0 auto;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      padding: 40px 32px 32px 32px;
+      gap: 48px;
+      min-height: 600px;
+    }
+    .product-details-gallery {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+    }
+    .product-details-image-main {
+      width: 380px;
+      height: 380px;
+      background: #f6f6f6;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .product-details-image-main img {
+      max-width: 95%;
+      max-height: 95%;
+      border-radius: 12px;
+      object-fit: contain;
+    }
+    .product-details-thumbnails {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .product-thumbnail {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: contain;
+      background: #f6f6f6;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border 0.15s;
+    }
+    .product-thumbnail.selected {
+      border: 2px solid #1d9617;
+      background: #e9f8e5;
+    }
+    .product-details-info {
+      flex: 1.5;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      min-width: 350px;
+    }
+    .breadcrumb {
+      font-size: 14px;
+      color: #888;
+      margin-bottom: 18px;
+    }
+    .breadcrumb a {
+      color: #1d9617;
+      text-decoration: none;
+    }
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+    .product-details-title {
+      font-size: 28px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #222;
+    }
+    .product-details-meta {
+      font-size: 15px;
+      color: #bfa100;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .product-details-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+      background: #f6f6f6;
+    }
+    .brand-name {
+      font-weight: bold;
+      color: #222;
+      font-size: 16px;
+    }
+    .explore-link {
+      color: #1d9617;
+      font-size: 14px;
+      margin-left: 8px;
+      text-decoration: none;
+    }
+    .explore-link:hover {
+      text-decoration: underline;
+    }
+    .product-details-size {
+      font-size: 16px;
+      color: #444;
+      margin-bottom: 8px;
+    }
+    .product-details-price {
+      font-size: 22px;
+      font-weight: bold;
+      color: #222;
+      margin-bottom: 4px;
+    }
+    .product-details-tax {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 18px;
+    }
+    .add-to-cart-btn {
+      padding: 12px 36px;
+      background: #1d9617;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-bottom: 28px;
+      transition: background 0.15s;
+    }
+    .add-to-cart-btn:hover {
+      background: #157a12;
+    }
+    .why-blinkit {
+      margin-top: 32px;
+    }
+    .why-blinkit h3 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: #222;
+    }
+    .why-blinkit ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .why-blinkit li {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .why-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #f6f6f6;
+      object-fit: contain;
+    }
+    @media (max-width: 900px) {
+      .product-details-main {
+        flex-direction: column;
+        padding: 16px;
+        gap: 24px;
+      }
+      .product-details-image-main {
+        width: 100%;
+        height: 220px;
+      }
+    }
+    .cart-count-badge {
+      background: #1d9617;
+      color: #fff;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 13px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .cart-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.3);
+      justify-content: center;
+      align-items: center;
+    }
+    .cart-modal-content {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 90vw;
+      margin: auto;
+      padding: 24px 20px 20px 20px;
+      position: relative;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+    }
+    .cart-modal-close {
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 28px;
+      color: #888;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+    }
+    .cart-item-info {
+      flex: 1;
+    }
+    .cart-item-title {
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .cart-item-meta {
+      font-size: 13px;
+      color: #666;
+    }
+    .cart-item-qty {
+      font-size: 14px;
+      margin: 0 8px;
+    }
+    .cart-item-remove {
+      background: #ffebee;
+      color: #d32f2f;
+      border: none;
+      border-radius: 5px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo" onclick="window.location.href='index.html';" style="cursor:pointer;">prime<span class="green">Basket</span></div>
+    <div class="location">Delivery in 9 minutes<br><span id="location">Connaught Place, New Delhi ▼</span></div>
+    <input type="text" class="search" placeholder="Search 'egg'">
+    <div class="header-buttons">
+      <button class="login">Login</button>
+      <button class="cart" id="cart-btn">
+        🛒 My Cart <span id="cart-count" class="cart-count-badge"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-modal-content">
+      <span class="cart-modal-close" id="cart-modal-close">×</span>
+      <h2>My Cart</h2>
+      <div id="cart-items"></div>
+      <div id="cart-empty" style="text-align:center; color:#888; margin:20px 0;">Your cart is empty.</div>
+    </div>
+  </div>
+
+  <main class="product-details-main">
+    <div class="product-details-gallery">
+      <div class="product-details-image-main">
+        <img id="main-product-image" src="./Blinkit Clone - Product Details_files/undefined" alt="Product">
+      </div>
+      <div class="product-details-thumbnails" id="product-thumbnails"><img src="./Blinkit Clone - Product Details_files/undefined" class="product-thumbnail selected"></div>
+    </div>
+    <div class="product-details-info">
+      <nav class="breadcrumb" id="breadcrumb-nav">
+        <a href="http://localhost:3000/index.html">Home</a> /
+        <a href="http://localhost:3000/products.html?category=paan">Paan</a> /
+        <span id="breadcrumb-product">Betel Leaf (Paan)</span>
+      </nav>
+      <h1 class="product-details-title" id="product-title">Betel Leaf (Paan)</h1>
+      <div class="product-details-meta">
+        <span class="delivery-time">🕒 9 MINS</span>
+      </div>
+      <div class="product-details-brand">
+        <img id="brand-logo" src="./Blinkit Clone - Product Details_files/undefined" alt="Brand" class="brand-logo">
+        <span class="brand-name" id="brand-name">Brand Name</span>
+        <a href="http://localhost:3000/product-details.html?category=paan&amp;product=0#" class="explore-link">Explore all products</a>
+      </div>
+      <div class="product-details-size" id="product-size"></div>
+      <div class="product-details-price" id="product-price">₹15</div>
+      <div class="product-details-tax">(Inclusive of all taxes)</div>
+      <button class="add-to-cart-btn">Add to cart</button>
+      <section class="why-blinkit">
+        <h3>Why shop from blinkit?</h3>
+        <ul>
+          <li>
+            <img src="./Blinkit Clone - Product Details_files/3135715.png" alt="Superfast Delivery" class="why-icon">
+            <div>
+              <strong>Superfast Delivery</strong><br>
+              Get your order delivered to your doorstep at the earliest from dark stores near you.
+            </div>
+          </li>
+          <li>
+            <img src="./Blinkit Clone - Product Details_files/1828919.png" alt="Best Prices &amp; Offers" class="why-icon">
+            <div>
+              <strong>Best Prices &amp; Offers</strong><br>
+              Best price destination with offers directly from the manufacturers.
+            </div>
+          </li>
+          <li>
+            <img src="./Blinkit Clone - Product Details_files/3075977.png" alt="Wide Assortment" class="why-icon">
+            <div>
+              <strong>Wide Assortment</strong><br>
+              Choose from 5000+ products across food, personal care, household & other categories.
+            </div>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Cart utility functions
+    function getCart() {
+      return JSON.parse(localStorage.getItem('cart') || '[]');
+    }
+    function setCart(cart) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    function addToCart(product) {
+      const cart = getCart();
+      const idx = cart.findIndex(p => p.name === product.name && p.category === product.category);
+      if (idx > -1) {
+        cart[idx].qty = (cart[idx].qty || 1) + 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      setCart(cart);
+      updateCartCount();
+    }
+    function updateCartCount() {
+      const cart = getCart();
+      const count = cart.reduce((sum, p) => sum + (p.qty || 1), 0);
+      const badge = document.getElementById('cart-count');
+      if (badge) badge.textContent = count > 0 ? count : '';
+    }
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    // Get category and product index from URL
+    function getParams() {
+      const params = new URLSearchParams(window.location.search);
+      return {
+        category: params.get('category') || 'dairy',
+        product: parseInt(params.get('product') || '0', 10)
+      };
+    }
+
+    // Fetch product details from backend
+    async function fetchProduct(category, productIdx) {
+      const res = await fetch(`/api/products?category=${encodeURIComponent(category)}`);
+      const data = await res.json();
+      if (!data.success || !data.data.length) return null;
+      return data.data[productIdx] || data.data[0];
+    }
+
+    function renderBreadcrumb(category, productName) {
+      const map = {
+        dairy: 'Milk',
+        paan: 'Paan',
+        fruits: 'Fruits',
+        drinks: 'Drinks',
+        snacks: 'Snacks',
+        breakfast: 'Breakfast',
+        sweet: 'Sweet',
+        bakery: 'Bakery',
+        tea: 'Tea',
+        grains: 'Grains',
+      };
+      document.getElementById('breadcrumb-nav').innerHTML = `
+        <a href="index.html">Home</a> /
+        <a href="products.html?category=${encodeURIComponent(category)}">${map[category] || category}</a> /
+        <span id="breadcrumb-product">${productName}</span>
+      `;
+    }
+
+    function renderProductDetails(product, category) {
+      document.getElementById('product-title').textContent = product.name;
+      document.getElementById('brand-name').textContent = product.brand || 'Brand Name';
+      document.getElementById('product-size').textContent = product.meta || product.size || '';
+      document.getElementById('product-price').textContent = `₹${product.price}`;
+      document.getElementById('main-product-image').src = product.img;
+      document.getElementById('brand-logo').src = product.img;
+      renderBreadcrumb(category, product.name);
+      // Thumbnails (only one image for now)
+      const thumbnails = document.getElementById('product-thumbnails');
+      thumbnails.innerHTML = '';
+      const thumb = document.createElement('img');
+      thumb.src = product.img;
+      thumb.className = 'product-thumbnail selected';
+      thumb.addEventListener('click', () => {
+        document.getElementById('main-product-image').src = product.img;
+        document.querySelectorAll('.product-thumbnail').forEach(t => t.classList.remove('selected'));
+        thumb.classList.add('selected');
+      });
+      thumbnails.appendChild(thumb);
+      // Add to cart button
+      document.querySelector('.add-to-cart-btn').onclick = function() {
+        addToCart({ ...product, category });
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      updateCartCount();
+      const { category, product } = getParams();
+      const prod = await fetchProduct(category, product);
+      if (prod) renderProductDetails(prod, category);
+    });
+
+    // Cart modal logic
+    function showCartModal() {
+      const modal = document.getElementById('cart-modal');
+      const itemsDiv = document.getElementById('cart-items');
+      const emptyDiv = document.getElementById('cart-empty');
+      const cart = getCart();
+      itemsDiv.innerHTML = '';
+      if (cart.length === 0) {
+        emptyDiv.style.display = '';
+        return modal.style.display = 'flex';
+      }
+      emptyDiv.style.display = 'none';
+      cart.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-meta">${item.meta || ''}</div>
+            <div class="cart-item-qty">Qty: ${item.qty || 1}</div>
+            <div class="cart-item-meta">₹${item.price} each</div>
+          </div>
+          <button class="cart-item-remove" data-idx="${idx}">Remove</button>
+        `;
+        itemsDiv.appendChild(div);
+      });
+      modal.style.display = 'flex';
+
+      // Remove item logic
+      itemsDiv.querySelectorAll('.cart-item-remove').forEach(btn => {
+        btn.onclick = function() {
+          const idx = parseInt(this.getAttribute('data-idx'));
+          const cart = getCart();
+          cart.splice(idx, 1);
+          setCart(cart);
+          updateCartCount();
+          showCartModal();
+        };
+      });
+    }
+
+    // Open modal on cart button click
+    document.getElementById('cart-btn').onclick = showCartModal;
+
+    // Close modal logic
+    document.getElementById('cart-modal-close').onclick = function() {
+      document.getElementById('cart-modal').style.display = 'none';
+    };
+    // Also close modal when clicking outside the modal content
+    document.getElementById('cart-modal').onclick = function(e) {
+      if (e.target === this) this.style.display = 'none';
+    };
+  </script>
+
+</body>
+</html>

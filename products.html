@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everything delivered in minutes | Prime Basket</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    body {
+      background: #fafafd;
+    }
+    .main-container {
+      display: flex;
+      max-width: 1400px;
+      margin: 30px auto 0 auto;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      min-height: 700px;
+      overflow: hidden;
+    }
+    .sidebar {
+      width: 180px;
+      background: #fff;
+      border-right: 1px solid #eee;
+      padding: 20px 0 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-height: 100%;
+    }
+    .sidebar-category {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+      font-size: 15px;
+    }
+    .sidebar-category.selected, .sidebar-category:hover {
+      background: #f1f7ee;
+      font-weight: bold;
+    }
+    .sidebar-category img {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+    .products-section {
+      flex: 1;
+      padding: 32px 32px 32px 32px;
+      background: #fafafd;
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .products-title {
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 18px;
+    }
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+      padding: 18px 14px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+      min-height: 320px;
+    }
+    .product-card img {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      background: #f6f6f6;
+    }
+    .product-name {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 6px;
+      text-align: center;
+      min-height: 40px;
+      color: #222;
+    }
+    .product-meta {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+    .product-price-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .product-price {
+      font-size: 18px;
+      font-weight: bold;
+      color: #222;
+    }
+    .product-old-price {
+      font-size: 14px;
+      color: #888;
+      text-decoration: line-through;
+    }
+    .product-add-btn {
+      padding: 7px 24px;
+      background: #e9f8e5;
+      color: #1d9617;
+      border: 1px solid #b6e2c6;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 15px;
+      transition: background 0.15s;
+    }
+    .product-add-btn:hover {
+      background: #d2f3c7;
+    }
+    @media (max-width: 900px) {
+      .main-container { flex-direction: column; }
+      .sidebar { flex-direction: row; width: 100%; border-right: none; border-bottom: 1px solid #eee; overflow-x: auto; }
+      .products-section { padding: 16px; }
+    }
+    .cart-count-badge {
+      background: #1d9617;
+      color: #fff;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 13px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .cart-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.3);
+      justify-content: center;
+      align-items: center;
+    }
+    .cart-modal-content {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 90vw;
+      margin: auto;
+      padding: 24px 20px 20px 20px;
+      position: relative;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+    }
+    .cart-modal-close {
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 28px;
+      color: #888;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+    }
+    .cart-item-info {
+      flex: 1;
+    }
+    .cart-item-title {
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .cart-item-meta {
+      font-size: 13px;
+      color: #666;
+    }
+    .cart-item-qty {
+      font-size: 14px;
+      margin: 0 8px;
+    }
+    .cart-item-remove {
+      background: #ffebee;
+      color: #d32f2f;
+      border: none;
+      border-radius: 5px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-left: 10px;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="logo" onclick="window.location.href='index.html'" style="cursor:pointer;">prime<span class="green">Basket</span></div>
+    <div class="location">Delivery in 9 minutes<br><span id="location-text">Connaught Place, New Delhi ▼</span></div>
+    <form class="search-form" id="products-search-form" autocomplete="off">
+      <input type="text" class="search" id="search-input" name="q" placeholder="Search 'rice'">
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+    <div class="header-buttons">
+      <button class="login">Login</button>
+      <button class="cart" id="cart-btn">
+        🛒 My Cart <span id="cart-count" class="cart-count-badge"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-modal-content">
+      <span class="cart-modal-close" id="cart-modal-close">&times;</span>
+      <h2>My Cart</h2>
+      <div id="cart-items"></div>
+      <div id="cart-empty" style="text-align:center; color:#888; margin:20px 0;">Your cart is empty.</div>
+    </div>
+  </div>
+
+  <div class="main-container">
+    <aside class="sidebar" id="sidebar-categories">
+      <!-- Categories will be loaded here -->
+    </aside>
+    <section class="products-section">
+      <div class="products-title" id="products-title">Buy Online</div>
+      <div class="products-grid" id="products-grid">
+        <!-- Products will be loaded here -->
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Cart utility functions
+    function getCart() {
+      return JSON.parse(localStorage.getItem('cart') || '[]');
+    }
+    function setCart(cart) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    function addToCart(product) {
+      const cart = getCart();
+      const idx = cart.findIndex(p => p.name === product.name && p.category === product.category);
+      if (idx > -1) {
+        cart[idx].qty = (cart[idx].qty || 1) + 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      setCart(cart);
+      updateCartCount();
+    }
+    function updateCartCount() {
+      const cart = getCart();
+      const count = cart.reduce((sum, p) => sum + (p.qty || 1), 0);
+      const badge = document.getElementById('cart-count');
+      if (badge) badge.textContent = count > 0 ? count : '';
+    }
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    // Fetch categories from backend
+    async function loadCategories(selectedCategoryId) {
+      const sidebar = document.getElementById('sidebar-categories');
+      sidebar.innerHTML = '';
+      try {
+        const res = await fetch('/api/categories');
+        const data = await res.json();
+        if (data.success) {
+          const trimmed = data.data.length > 3 ? data.data.slice(0, -3) : data.data;
+          trimmed.forEach(cat => {
+            const div = document.createElement('div');
+            div.className = 'sidebar-category' + (cat.id === selectedCategoryId ? ' selected' : '');
+            div.innerHTML = `<img src="/api/categories/${cat.id}/image" alt="${cat.alt}"><span>${cat.name}</span>`;
+            div.onclick = () => {
+              window.location.href = `products.html?category=${encodeURIComponent(cat.id)}`;
+            };
+            sidebar.appendChild(div);
+          });
+        }
+      } catch (e) {
+        sidebar.innerHTML = '<div class="error">Failed to load categories</div>';
+      }
+    }
+
+    const productCache = new Map();
+
+    async function fetchProductsForCategory(categoryId) {
+      if (productCache.has(categoryId)) {
+        return productCache.get(categoryId);
+      }
+      const res = await fetch(`/api/products?category=${encodeURIComponent(categoryId)}`);
+      const data = await res.json();
+      if (!data.success) {
+        throw new Error(data.error || 'Failed to load products');
+      }
+      const products = (data.data || []).map((prod, idx) => ({ ...prod, originalIndex: idx }));
+      productCache.set(categoryId, products);
+      return products;
+    }
+
+    async function renderProducts(categoryId, searchTerm = '') {
+      const grid = document.getElementById('products-grid');
+      const title = document.getElementById('products-title');
+      title.textContent = 'Buy ' + (categoryId.charAt(0).toUpperCase() + categoryId.slice(1)) + ' Online';
+      grid.innerHTML = '<div class="loading">Loading products...</div>';
+      try {
+        const products = await fetchProductsForCategory(categoryId);
+        const normalized = searchTerm.trim().toLowerCase();
+        const filtered = normalized
+          ? products.filter(prod => prod.name.toLowerCase().includes(normalized))
+          : products;
+
+        grid.innerHTML = '';
+        if (!filtered.length) {
+          grid.innerHTML = `<div class="error">${normalized ? 'No products found for this search.' : 'No products found for this category.'}</div>`;
+          return;
+        }
+
+        filtered.forEach(prod => {
+          const card = document.createElement('div');
+          card.className = 'product-card';
+          card.innerHTML = `
+            <img src="${prod.img}" alt="${prod.name}">
+            <div class="product-name">${prod.name}</div>
+            <div class="product-meta">${prod.meta || ''}</div>
+            <div class="product-price-row">
+              <span class="product-price">₹${prod.price}</span>
+              ${prod.oldPrice ? `<span class="product-old-price">₹${prod.oldPrice}</span>` : ''}
+            </div>
+            <button class="product-add-btn">ADD</button>
+          `;
+          card.addEventListener('click', function(e) {
+            if (e.target.classList.contains('product-add-btn')) return;
+            window.location.href = `product-details.html?category=${encodeURIComponent(categoryId)}&product=${prod.originalIndex}`;
+          });
+          card.querySelector('.product-add-btn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            const { originalIndex, ...productForCart } = prod;
+            addToCart({ ...productForCart, category: categoryId });
+          });
+          grid.appendChild(card);
+        });
+      } catch (e) {
+        console.error('Failed to render products', e);
+        grid.innerHTML = '<div class="error">Failed to load products.</div>';
+      }
+    }
+
+    function getCategoryFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('category') || 'dairy';
+    }
+
+    function getSearchFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('search') || '';
+    }
+
+    function initPlaceholderCycler(input, samples, intervalMs) {
+      if (!input || !samples || !samples.length) return;
+      const container = input.closest('.search-form') || input.parentElement;
+      if (!container) return;
+
+      if (!input.hasAttribute('aria-label')) {
+        input.setAttribute('aria-label', 'Search for products');
+      }
+
+      let ghost = container.querySelector('.placeholder-ghost');
+      if (!ghost) {
+        ghost = document.createElement('span');
+        ghost.className = 'placeholder-ghost';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.setAttribute('role', 'presentation');
+        const inner = document.createElement('span');
+        inner.className = 'placeholder-text';
+        ghost.appendChild(inner);
+        container.appendChild(ghost);
+      }
+
+      let ghostText = ghost.querySelector('.placeholder-text');
+      if (!ghostText) {
+        ghostText = document.createElement('span');
+        ghostText.className = 'placeholder-text';
+        ghost.appendChild(ghostText);
+      }
+
+      let idx = 0;
+
+      const applySample = (value) => {
+        input.placeholder = value;
+        ghostText.textContent = value;
+      };
+
+      applySample(samples[idx]);
+      container.classList.toggle('has-value', !!input.value);
+
+      input.addEventListener('focus', () => {
+        container.classList.add('is-focused');
+      });
+      input.addEventListener('blur', () => {
+        container.classList.remove('is-focused');
+        container.classList.toggle('has-value', !!input.value);
+      });
+      input.addEventListener('input', () => {
+        container.classList.toggle('has-value', !!input.value);
+      });
+
+      const cycle = () => {
+        if (document.activeElement === input) return;
+        if (input.value) return;
+        const nextIdx = (idx + 1) % samples.length;
+
+        ghostText.classList.remove('slide-in', 'slide-out');
+        void ghostText.offsetWidth;
+        ghostText.classList.add('slide-out');
+        ghostText.addEventListener('animationend', function handleOut(event) {
+          if (event.animationName !== 'placeholder-slide-up') return;
+          ghostText.removeEventListener('animationend', handleOut);
+          idx = nextIdx;
+          applySample(samples[idx]);
+          ghostText.classList.remove('slide-out');
+          void ghostText.offsetWidth;
+          ghostText.classList.add('slide-in');
+          ghostText.addEventListener('animationend', function handleIn(ev) {
+            if (ev.animationName !== 'placeholder-slide-in') return;
+            ghostText.classList.remove('slide-in');
+          }, { once: true });
+        });
+      };
+
+      setInterval(cycle, intervalMs || 3000);
+    }
+
+    const categoryId = getCategoryFromUrl();
+    const initialSearch = getSearchFromUrl();
+    const searchInput = document.getElementById('search-input');
+    const searchFormEl = document.getElementById('products-search-form');
+
+    loadCategories(categoryId);
+    renderProducts(categoryId, initialSearch);
+
+    if (searchInput) {
+      if (initialSearch) {
+        searchInput.value = initialSearch;
+      }
+      initPlaceholderCycler(searchInput, [
+        "Search 'rice'",
+        "Search 'milk'",
+        "Search 'apples'",
+        "Search 'corn flakes'",
+        "Search 'lays'"
+      ], 2500);
+      searchInput.addEventListener('input', function() {
+        renderProducts(categoryId, this.value);
+      });
+    }
+
+    if (searchFormEl) {
+      searchFormEl.addEventListener('submit', function(e) {
+        e.preventDefault();
+        renderProducts(categoryId, searchInput ? searchInput.value : '');
+      });
+    }
+
+    // Cart modal logic
+    function showCartModal() {
+      const modal = document.getElementById('cart-modal');
+      const itemsDiv = document.getElementById('cart-items');
+      const emptyDiv = document.getElementById('cart-empty');
+      const cart = getCart();
+      itemsDiv.innerHTML = '';
+      if (cart.length === 0) {
+        emptyDiv.style.display = '';
+        return modal.style.display = 'flex';
+      }
+      emptyDiv.style.display = 'none';
+      cart.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-meta">${item.meta || ''}</div>
+            <div class="cart-item-qty">Qty: ${item.qty || 1}</div>
+            <div class="cart-item-meta">₹${item.price} each</div>
+          </div>
+          <button class="cart-item-remove" data-idx="${idx}">Remove</button>
+        `;
+        itemsDiv.appendChild(div);
+      });
+      modal.style.display = 'flex';
+
+      // Remove item logic
+      itemsDiv.querySelectorAll('.cart-item-remove').forEach(btn => {
+        btn.onclick = function() {
+          const idx = parseInt(this.getAttribute('data-idx'));
+          const cart = getCart();
+          cart.splice(idx, 1);
+          setCart(cart);
+          updateCartCount();
+          showCartModal();
+        };
+      });
+    }
+
+    // Open modal on cart button click
+    document.getElementById('cart-btn').onclick = showCartModal;
+
+    // Close modal logic
+    document.getElementById('cart-modal-close').onclick = function() {
+      document.getElementById('cart-modal').style.display = 'none';
+    };
+    // Also close modal when clicking outside the modal content
+    document.getElementById('cart-modal').onclick = function(e) {
+      if (e.target === this) this.style.display = 'none';
+    };
+  </script>
+
+</body>
+</html>

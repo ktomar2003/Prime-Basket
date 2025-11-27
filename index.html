@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Everything delivered in minutes | Prime Basket</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="logo">prime<span class="green">Basket</span></div>
+    <div class="location">Delivery in 9 minutes<br><span>Connaught Place, New Delhi ▼</span></div>
+    <form id="search-form" class="search-form" autocomplete="off">
+      <input type="text" class="search" name="q" placeholder="Search 'rice'">
+      <button type="submit" class="search-btn">Search</button>
+    </form>
+    <div class="header-buttons">
+      <form id="feedback-form" class="header-feedback" autocomplete="off">
+        <input type="text" name="feedback" placeholder="Share quick feedback" required>
+        <button type="submit">Send</button>
+      </form>
+      <button class="login">Login</button>
+      <button class="cart" id="cart-btn">
+        🛒 My Cart <span id="cart-count" class="cart-count-badge"></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Banner Image -->
+  <section class="banner">
+    <a href="products.html?category=paan" style="display:block;">
+      <img src="images/banner-paan.webp" alt="Paan Corner Banner" style="cursor:pointer;">
+    </a>
+  </section>
+
+  <!-- Promo Cards -->
+  <section class="promo-cards">
+    <a href="products.html?category=pharmacy" style="display:block;">
+      <img src="images/pharmacy-promo.avif" alt="Pharmacy Promo" style="cursor:pointer;">
+    </a>
+    <a href="products.html?category=petcare" style="display:block;">
+      <img src="images/petcare-promo.avif" alt="Pet Care Promo" style="cursor:pointer;">
+    </a>
+    <a href="products.html?category=babycare" style="display:block;">
+      <img src="images/babycare-promo.avif" alt="Baby Care Promo" style="cursor:pointer;">
+    </a>
+  </section>
+
+  <!-- Categories -->
+  <section class="categories" id="categories-container">
+    <!-- Categories will be loaded dynamically from backend -->
+    <div class="loading">Loading categories...</div>
+  </section>
+
+  <!-- Cart Modal -->
+  <div id="cart-modal" class="cart-modal">
+    <div class="cart-modal-content">
+      <span class="cart-modal-close" id="cart-modal-close">&times;</span>
+      <h2>My Cart</h2>
+      <div id="cart-items"></div>
+      <div id="cart-empty" style="text-align:center; color:#888; margin:20px 0;">Your cart is empty.</div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div id="login-modal" class="login-modal">
+    <div class="login-modal-content">
+      <span class="login-modal-close" id="login-modal-close">&times;</span>
+      <h2>Login</h2>
+      <form id="login-form">
+        <label for="username">Username:</label>
+        <input type="text" id="username" name="username" required>
+        <br>
+        <label for="password">Password:</label>
+        <input type="password" id="password" name="password" required>
+        <br>
+        <button type="submit">Login</button>
+      </form>
+      <div id="login-error" style="color:red; display:none; margin-top:10px;"></div>
+    </div>
+  </div>
+
+  <!-- Store Tour Video -->
+  <section class="promo-video">
+    <div class="promo-video-content">
+      <h2>Quick Store Tour</h2>
+      <p>Take a minute to see how Prime Basket keeps your daily essentials just a tap away.</p>
+      <video controls poster="images/logo.png">
+        <source src="images/WhatsApp Video 2025-11-27 at 10.46.54 PM.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+    </div>
+  </section>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <div class="footer-brand">
+        <div class="footer-logo">prime<span class="green">Basket</span></div>
+        <p>Instant groceries, snacks, and essentials delivered across the city in minutes.</p>
+      </div>
+      <div class="footer-column">
+        <h3>Company</h3>
+        <a href="#">About</a>
+        <a href="#">Careers</a>
+        <a href="#">Blog</a>
+      </div>
+      <div class="footer-column">
+        <h3>Support</h3>
+        <a href="#">Contact</a>
+        <a href="#">Help Center</a>
+        <a href="#">Cancellation FAQ</a>
+      </div>
+      <div class="footer-column">
+        <h3>Legal</h3>
+        <a href="#">Terms</a>
+        <a href="#">Privacy</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Prime Basket. Built for demonstration purposes.</span>
+      <div class="footer-socials">
+        <a href="#">Instagram</a>
+        <a href="#">Twitter</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    .cart-count-badge {
+      background: #1d9617;
+      color: #fff;
+      border-radius: 50%;
+      padding: 2px 8px;
+      font-size: 13px;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+    .cart-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.3);
+      justify-content: center;
+      align-items: center;
+    }
+    .cart-modal-content {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 400px;
+      width: 90vw;
+      margin: auto;
+      padding: 24px 20px 20px 20px;
+      position: relative;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+    }
+    .cart-modal-close {
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 28px;
+      color: #888;
+      cursor: pointer;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #eee;
+      padding: 10px 0;
+    }
+    .cart-item-info {
+      flex: 1;
+    }
+    .cart-item-title {
+      font-weight: bold;
+      font-size: 15px;
+    }
+    .cart-item-meta {
+      font-size: 13px;
+      color: #666;
+    }
+    .cart-item-qty {
+      font-size: 14px;
+      margin: 0 8px;
+    }
+    .cart-item-remove {
+      background: #ffebee;
+      color: #d32f2f;
+      border: none;
+      border-radius: 5px;
+      padding: 4px 10px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-left: 10px;
+    }
+    .login-modal {
+      display: none;
+      position: fixed;
+      z-index: 1001;
+      left: 0; top: 0; width: 100vw; height: 100vh;
+      background: rgba(0,0,0,0.3);
+      justify-content: center;
+      align-items: center;
+    }
+    .login-modal-content {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 350px;
+      width: 90vw;
+      margin: auto;
+      padding: 24px 20px 20px 20px;
+      position: relative;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.15);
+    }
+    .login-modal-close {
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 28px;
+      color: #888;
+      cursor: pointer;
+    }
+    #login-form input {
+      width: 90%;
+      margin: 6px 0 12px 0;
+      padding: 6px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    #login-form button {
+      background: #1d9617;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      padding: 8px 18px;
+      cursor: pointer;
+      font-size: 15px;
+    }
+  </style>
+
+  <script>
+    // Function to load categories from backend
+    async function loadCategories() {
+      try {
+        const response = await fetch('/api/categories');
+        const data = await response.json();
+        
+        if (data.success) {
+          displayCategories(data.data);
+        } else {
+          console.error('Failed to load categories:', data.error);
+          showError('Failed to load categories');
+        }
+      } catch (error) {
+        console.error('Error loading categories:', error);
+        showError('Error loading categories');
+      }
+    }
+
+    // Function to display categories
+    function displayCategories(categories) {
+      const container = document.getElementById('categories-container');
+      
+      // Clear loading message
+      container.innerHTML = '';
+      
+      // Create category images
+      const visibleCategories = categories.length > 3 ? categories.slice(0, -3) : categories;
+      visibleCategories.forEach(category => {
+        const img = document.createElement('img');
+        img.src = `/api/categories/${category.id}/image`;
+        img.alt = category.alt;
+        img.title = category.name;
+        img.dataset.categoryId = category.id;
+        
+        // Add click event for future functionality
+        img.addEventListener('click', () => {
+          window.location.href = `products.html?category=${encodeURIComponent(category.id)}`;
+        });
+        
+        container.appendChild(img);
+      });
+    }
+
+    // Function to show error message
+    function showError(message) {
+      const container = document.getElementById('categories-container');
+      container.innerHTML = `<div class="error">${message}</div>`;
+    }
+
+    // Load categories when page loads
+    document.addEventListener('DOMContentLoaded', loadCategories);
+
+    // Cart utility functions
+    function getCart() {
+      return JSON.parse(localStorage.getItem('cart') || '[]');
+    }
+    function setCart(cart) {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+    function updateCartCount() {
+      const cart = getCart();
+      const count = cart.reduce((sum, p) => sum + (p.qty || 1), 0);
+      const badge = document.getElementById('cart-count');
+      if (badge) badge.textContent = count > 0 ? count : '';
+    }
+    document.addEventListener('DOMContentLoaded', updateCartCount);
+
+    // Cart modal logic
+    function showCartModal() {
+      const modal = document.getElementById('cart-modal');
+      const itemsDiv = document.getElementById('cart-items');
+      const emptyDiv = document.getElementById('cart-empty');
+      const cart = getCart();
+      itemsDiv.innerHTML = '';
+      if (cart.length === 0) {
+        emptyDiv.style.display = '';
+        return modal.style.display = 'flex';
+      }
+      emptyDiv.style.display = 'none';
+      cart.forEach((item, idx) => {
+        const div = document.createElement('div');
+        div.className = 'cart-item';
+        div.innerHTML = `
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-meta">${item.meta || ''}</div>
+            <div class="cart-item-qty">Qty: ${item.qty || 1}</div>
+            <div class="cart-item-meta">₹${item.price} each</div>
+          </div>
+          <button class="cart-item-remove" data-idx="${idx}">Remove</button>
+        `;
+        itemsDiv.appendChild(div);
+      });
+      modal.style.display = 'flex';
+
+      // Remove item logic
+      itemsDiv.querySelectorAll('.cart-item-remove').forEach(btn => {
+        btn.onclick = function() {
+          const idx = parseInt(this.getAttribute('data-idx'));
+          const cart = getCart();
+          cart.splice(idx, 1);
+          setCart(cart);
+          updateCartCount();
+          showCartModal();
+        };
+      });
+    }
+
+    // Open modal on cart button click
+    document.getElementById('cart-btn').onclick = showCartModal;
+
+    // Close modal logic
+    document.getElementById('cart-modal-close').onclick = function() {
+      document.getElementById('cart-modal').style.display = 'none';
+    };
+    // Also close modal when clicking outside the modal content
+    document.getElementById('cart-modal').onclick = function(e) {
+      if (e.target === this) this.style.display = 'none';
+    };
+
+    // Login modal logic
+    const loginBtn = document.querySelector('.login');
+    const loginModal = document.getElementById('login-modal');
+    const loginModalClose = document.getElementById('login-modal-close');
+    const loginForm = document.getElementById('login-form');
+    const loginError = document.getElementById('login-error');
+
+    // Show login modal
+    loginBtn.onclick = function() {
+      loginModal.style.display = 'flex';
+      loginError.style.display = 'none';
+      loginForm.reset();
+    };
+
+    // Close login modal
+    loginModalClose.onclick = function() {
+      loginModal.style.display = 'none';
+    };
+    loginModal.onclick = function(e) {
+      if (e.target === this) this.style.display = 'none';
+    };
+
+    // Handle login form submit
+    loginForm.onsubmit = function(e) {
+      e.preventDefault();
+      const username = loginForm.username.value.trim();
+      const password = loginForm.password.value;
+      // For demo: accept any non-empty username/password
+      if (username && password) {
+        loginModal.style.display = 'none';
+        alert('Logged in as ' + username + ' (demo only)');
+        // You can set user info in localStorage or update UI here
+      } else {
+        loginError.textContent = 'Please enter both username and password.';
+        loginError.style.display = 'block';
+      }
+    };
+
+    // Feedback form handling (demo only)
+    const feedbackForm = document.getElementById('feedback-form');
+    if (feedbackForm) {
+      feedbackForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const message = feedbackForm.feedback.value.trim();
+        if (!message) return;
+        alert('Thanks for your feedback! (demo only)');
+        feedbackForm.reset();
+      });
+    }
+
+    const searchCache = {
+      categories: null,
+      products: new Map()
+    };
+
+    async function getCategoryList() {
+      if (searchCache.categories) return searchCache.categories;
+      const res = await fetch('/api/categories');
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Failed to load categories');
+      searchCache.categories = data.data || [];
+      return searchCache.categories;
+    }
+
+    async function getProductsForCategory(categoryId) {
+      if (searchCache.products.has(categoryId)) {
+        return searchCache.products.get(categoryId);
+      }
+      const res = await fetch(`/api/products?category=${encodeURIComponent(categoryId)}`);
+      const data = await res.json();
+      if (!data.success) throw new Error(data.error || 'Failed to load products');
+      const products = data.data || [];
+      searchCache.products.set(categoryId, products);
+      return products;
+    }
+
+    async function navigateToMatchingProduct(query) {
+      const normalized = query.trim().toLowerCase();
+      if (!normalized) {
+        window.location.href = 'products.html';
+        return;
+      }
+      try {
+        const categories = await getCategoryList();
+        for (const category of categories) {
+          const products = await getProductsForCategory(category.id);
+          const matchIndex = products.findIndex(prod => (prod.name || '').toLowerCase().includes(normalized));
+          if (matchIndex !== -1) {
+            window.location.href = `product-details.html?category=${encodeURIComponent(category.id)}&product=${matchIndex}`;
+            return;
+          }
+        }
+        alert('No exact product match found. Redirecting to broader results.');
+        window.location.href = `products.html?search=${encodeURIComponent(query)}`;
+      } catch (error) {
+        console.error('Search redirect failed', error);
+        window.location.href = `products.html?search=${encodeURIComponent(query)}`;
+      }
+    }
+
+    // Header search handling
+    function initPlaceholderCycler(input, samples, intervalMs) {
+      if (!input || !samples || !samples.length) return;
+      const container = input.closest('.search-form') || input.parentElement;
+      if (!container) return;
+
+      if (!input.hasAttribute('aria-label')) {
+        input.setAttribute('aria-label', 'Search for products');
+      }
+
+      let ghost = container.querySelector('.placeholder-ghost');
+      if (!ghost) {
+        ghost = document.createElement('span');
+        ghost.className = 'placeholder-ghost';
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.setAttribute('role', 'presentation');
+        const inner = document.createElement('span');
+        inner.className = 'placeholder-text';
+        ghost.appendChild(inner);
+        container.appendChild(ghost);
+      }
+
+      let ghostText = ghost.querySelector('.placeholder-text');
+      if (!ghostText) {
+        ghostText = document.createElement('span');
+        ghostText.className = 'placeholder-text';
+        ghost.appendChild(ghostText);
+      }
+
+      let idx = 0;
+
+      const applySample = (value) => {
+        input.placeholder = value;
+        ghostText.textContent = value;
+      };
+
+      applySample(samples[idx]);
+      container.classList.toggle('has-value', !!input.value);
+
+      input.addEventListener('focus', () => {
+        container.classList.add('is-focused');
+      });
+      input.addEventListener('blur', () => {
+        container.classList.remove('is-focused');
+        container.classList.toggle('has-value', !!input.value);
+      });
+      input.addEventListener('input', () => {
+        container.classList.toggle('has-value', !!input.value);
+      });
+
+      const cycle = () => {
+        if (document.activeElement === input) return;
+        if (input.value) return;
+        const nextIdx = (idx + 1) % samples.length;
+
+        ghostText.classList.remove('slide-in', 'slide-out');
+        void ghostText.offsetWidth;
+        ghostText.classList.add('slide-out');
+        ghostText.addEventListener('animationend', function handleOut(event) {
+          if (event.animationName !== 'placeholder-slide-up') return;
+          ghostText.removeEventListener('animationend', handleOut);
+          idx = nextIdx;
+          applySample(samples[idx]);
+          ghostText.classList.remove('slide-out');
+          void ghostText.offsetWidth;
+          ghostText.classList.add('slide-in');
+          ghostText.addEventListener('animationend', function handleIn(ev) {
+            if (ev.animationName !== 'placeholder-slide-in') return;
+            ghostText.classList.remove('slide-in');
+          }, { once: true });
+        });
+      };
+
+      setInterval(cycle, intervalMs || 3000);
+    }
+
+    const searchForm = document.getElementById('search-form');
+    let headerSearchInput = null;
+    if (searchForm) {
+      headerSearchInput = searchForm.querySelector('input[name="q"]');
+      searchForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+        const query = headerSearchInput ? headerSearchInput.value : '';
+        navigateToMatchingProduct(query || '');
+      });
+    }
+
+    initPlaceholderCycler(headerSearchInput, [
+      "Search 'rice'",
+      "Search 'milk'",
+      "Search 'apples'",
+      "Search 'corn flakes'",
+      "Search 'lays'"
+    ], 2500);
+  </script>
+
+</body>
+</html>
